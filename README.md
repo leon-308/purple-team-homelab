@@ -13,6 +13,7 @@ This repository documents the design, deployment, and continuous operation of my
 - **Detection Engineering & SIEM:** Monitoring attacks in real time using **Wazuh SIEM**, **Sysmon**, and **Suricata IDS/IPS** to analyze telemetry and write custom detection rules.
 - **Safe Malware & Ransomware Simulation:** Testing adversarial techniques (e.g., *Atomic Red Team*) inside an air-gapped sandbox (`vmbr99`) using hypervisor snapshots.
 - **Energy-Efficient Remote Access:** Leveraging a 24/7 **Raspberry Pi** jump host with **Tailscale Subnet Routing** and **Wake-on-LAN (WoL)** to power systems on demand.
+- **Wireless Security & 802.11 Attacks:** Simulating Wi-Fi attacks (WPA2 auditing, Evil Twin, Deauthentication, MitM) alongside wireless threat detection and hardening in an isolated lab environment.
 
 ---
 
@@ -23,7 +24,7 @@ The lab is distributed across three physical nodes to separate 24/7 management, 
 | Role | Device | Specifications | Key Responsibilities |
 | :--- | :--- | :--- | :--- |
 | **Management & Jump Host** | **Raspberry Pi** *(24/7)* | Low-power ARM SBC (~3W) | Tailscale VPN Subnet Router (`10.10.0.0/16`), SSH Jump Host, Wake-on-LAN controller |
-| **Attacker & Cracking Rig** | **Main Desktop PC** | AMD Ryzen 5 3600, **RTX 2070 Super (8GB)**, 16GB RAM | Windows 11 Host, **Kali Linux** (VMware Workstation), GPU-accelerated **Hashcat** |
+| **Attacker & Cracking Rig** | **Main Desktop PC** | AMD Ryzen 5 3600, **RTX 2070 Super (8GB)**, 16GB RAM | Windows 11 Host, **Kali Linux** (VMware Workstation), GPU-accelerated **Hashcat**, **Atheros AR9271 USB Wi-Fi Adapter** (2.4 GHz, Monitor Mode & Packet Injection) |
 | **Virtualization Server** | **HP ProDesk 405 G6 Mini** | AMD Ryzen 5 4600GE (6C/12T), **32GB DDR4**, 512GB NVMe | **Proxmox VE** Hypervisor hosting OPNsense, Active Directory, Linux Targets & Wazuh SIEM |
 
 ---
@@ -71,6 +72,7 @@ flowchart TD
 - [ ] **Phase 4:** Active Directory lab deployment (Windows Server DC + Windows Clients)
 - [ ] **Phase 5:** Blue Team telemetry stack (**Wazuh SIEM** + **Sysmon** + **Suricata**)
 - [ ] **Phase 6:** First documented Purple Team attack & detection walkthroughs
+- [ ] **Phase 7:** Wireless security lab with a dedicated vulnerable access point, Wi-Fi attack simulations, detection & hardening.
 
 ---
 
