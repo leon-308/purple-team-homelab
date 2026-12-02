@@ -86,6 +86,8 @@ flowchart TD
 - [ ] **Phase 5:** Blue Team telemetry stack (**Wazuh SIEM** + **Sysmon** + **Suricata**)
 - [ ] **Phase 6:** First documented Purple Team attack & detection walkthroughs
 - [ ] **Phase 7:** Wireless security lab with a dedicated vulnerable access point, Wi-Fi attack simulations, detection & hardening.
+- [ ] **Phase 8:** SOAR & Autonomous Blue Team automation using **n8n** (automated Wazuh alert enrichment, active containment via OPNsense API, AI-assisted incident summaries & one-click Proxmox snapshot resets).
+
 
 ---
 
