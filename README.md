@@ -35,7 +35,7 @@ The lab is distributed across three physical nodes to separate 24/7 management, 
 flowchart TD
     User["👤 Remote / Local Access<br/>(Tailscale VPN)"] --> RPi["🍓 Raspberry Pi (24/7 Jump Host)<br/>Tailscale Subnet Router + Wake-on-LAN"]
     
-    RPi -. "Magic Packet (WoL)" .-> Desktop["💻 Main Desktop PC<br/>Kali Linux (VMware) + RTX 2070 Super"]
+    RPi -. "Magic Packet (WoL)" .-> Desktop["💻 Main Desktop PC<br/>Kali Linux (VMware) + RTX 2070 Super<br/>Atheros AR9271 USB Wi-Fi"]
     RPi -. "Magic Packet (WoL)" .-> Proxmox["🖥️ HP ProDesk 405 G6 Mini<br/>Proxmox VE (32GB RAM)"]
 
     Desktop == "Attack Traffic<br/>(Stateful One-Way)" ==> OPNsense
@@ -53,7 +53,20 @@ flowchart TD
         vmbr2 --- Wazuh["📊 Wazuh SIEM Server<br/>Log Aggregation & Alerting"]
 
         vmbr99["☣️ vmbr99: Air-Gapped Sandbox<br/>10.10.99.0/24 (No WAN / No Host Access)"] --- MalwareVM["🧪 Isolated Target VM<br/>Atomic Red Team / Ransomware Tests"]
+
+        subgraph Wireless_Lab ["Wireless Lab (Future - Phase 7)"]
+            AP["📡 Vulnerable Access Point (Linux VM)<br/>hostapd + dnsmasq<br/>Physical Wi-Fi Card (PCI/USB Passthrough)"]
+        end
+
+        OPNsense -. "Planned isolated network" .-> AP
     end
+
+    Desktop -. "802.11 Attack Simulations" .-> AP
+    AP -.- Client["📱 Wireless Test Client"]
+
+    style Wireless_Lab stroke-dasharray:5 5
+    style AP stroke-dasharray:5 5
+    style Client stroke-dasharray:5 5
 ```
 
 ### 🔒 Security & Isolation Principles
