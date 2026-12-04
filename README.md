@@ -87,6 +87,7 @@ flowchart TD
 - [ ] **Phase 6:** First documented Purple Team attack & detection walkthroughs
 - [ ] **Phase 7:** Wireless security lab with a dedicated vulnerable access point, Wi-Fi attack simulations, detection & hardening.
 - [ ] **Phase 8:** SOAR & Autonomous Blue Team automation using **n8n** (automated Wazuh alert enrichment, active containment via OPNsense API, AI-assisted incident summaries & one-click Proxmox snapshot resets).
+- [ ] **Phase 9:** Cyber Threat Intelligence (CTI) & OSINT environment (`vmbr3`) implementing strict OPSEC, Tor routing, and localized research personas to operationalize the CTI lifecycle—collecting real-world IoCs and TTPs to feed Wazuh SIEM detection rules and n8n SOAR enrichment workflows.
 
 
 ---
