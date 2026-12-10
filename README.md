@@ -79,7 +79,7 @@ flowchart TD
 ## 🚀 Implementation Roadmap
 
 - [x] **Phase 0:** Architecture planning, hardware acquisition & GitHub documentation setup
-- [ ] **Phase 1:** HP ProDesk 405 G6 BIOS hardening (SVM Virtualization, S4/S5 Wake-on-LAN) & Proxmox VE installation
+- [x] **Phase 1:** HP ProDesk 405 G6 BIOS hardening (SVM Virtualization, S4/S5 Wake-on-LAN) & Proxmox VE installation ([Setup Guide](docs/phase-01-proxmox.md))
 - [ ] **Phase 2:** Virtual network bridges (`vmbr1`, `vmbr2`, `vmbr99`) & OPNsense firewall deployment
 - [ ] **Phase 3:** Raspberry Pi Tailscale Subnet Router & Wake-on-LAN automation
 - [ ] **Phase 4:** Active Directory lab deployment (Windows Server DC + Windows Clients)
