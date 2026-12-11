@@ -1,0 +1,37 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Private documentation
+private/
+raw-notes/
+.obsidian/
+
+# Infrastructure backups
+*.bundle
+*.qcow2
+*.vmdk
+*.vma
+*.vma.zst
+*.iso
+*.pcap
+*.pcapng
+backups/
+exports/
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+
+# Local IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
